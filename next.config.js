@@ -1,9 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
-	images: {
-		domains: ['images.unsplash.com'],
-		unoptimized: true, // This allows images to work correctly on Netlify
+	async redirects() {
+		return [{ source: '/about', destination: '/', permanent: false }];
 	},
 	// Add environment variables that should be available on client-side
 	// Don't add the API key here - it should only be available server-side

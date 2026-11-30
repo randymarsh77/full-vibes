@@ -1,0 +1,11 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "full-vibes",
+			"runtimeExecutable": "yarn",
+			"runtimeArgs": ["dev", "-p", "3111"],
+			"port": 3111
+		}
+	]
+}

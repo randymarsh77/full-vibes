@@ -1,62 +1,72 @@
 import Link from 'next/link';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { SITE_NAME, CONTACT_EMAIL } from '../lib/site';
 
-export default function Layout({ children, title, description }) {
+const NAV = [
+	{ href: '/projects', label: 'Products' },
+	{ href: '/blog', label: 'Blog', match: ['/blog', '/posts'] },
+	{ href: '/contact', label: 'Contact' },
+];
+
+function Wordmark() {
 	return (
-		<div className="bg-gradient-to-br from-vibe-dark to-vibe-darker min-h-screen">
+		<Link href="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
+			<span aria-hidden="true" className="grid h-5 w-5 place-items-center rounded-[5px] bg-fg">
+				<span className="h-1.5 w-1.5 rounded-full bg-bg" />
+			</span>
+			{SITE_NAME}
+		</Link>
+	);
+}
+
+export default function Layout({ children, title, description, hero }) {
+	const { pathname } = useRouter();
+	const isActive = ({ href, match }) =>
+		(match || [href]).some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+
+	return (
+		<div className="flex min-h-screen flex-col">
 			<Head>
-				<title>{title ? `${title} | Full Vibes Dev` : 'Full Vibes Dev'}</title>
+				<title>{title ? `${title} — ${SITE_NAME}` : SITE_NAME}</title>
 				{description && <meta name="description" content={description} />}
 			</Head>
 
-			<header className="py-6 px-4 md:px-6 lg:px-8 backdrop-blur-sm bg-vibe-darker/70 sticky top-0 z-10">
-				<div className="container mx-auto flex justify-between items-center">
-					<div className="font-display font-bold text-2xl">
-						<Link href="/">
-							<span className="cursor-pointer bg-clip-text text-transparent bg-gradient-to-r from-vibe-pink to-vibe-blue">
-								Full Vibes Dev
-							</span>
-						</Link>
-					</div>
-					<nav>
-						<ul className="flex space-x-6 font-medium">
-							<li>
-								<Link href="/" className="text-vibe-light hover:text-vibe-pink transition">
-									Home
-								</Link>
-							</li>
-							<li>
-								<Link href="/projects" className="text-vibe-light hover:text-vibe-pink transition">
-									Projects
-								</Link>
-							</li>
-							<li>
-								<Link href="/blog" className="text-vibe-light hover:text-vibe-pink transition">
-									Blog
-								</Link>
-							</li>
-							<li>
-								<Link href="/about" className="text-vibe-light hover:text-vibe-pink transition">
-									About
-								</Link>
-							</li>
-							<li>
-								<Link href="/contact" className="text-vibe-light hover:text-vibe-pink transition">
-									Contact
-								</Link>
-							</li>
+			<header className="sticky top-0 z-20 border-b border-line/70 bg-bg/80 backdrop-blur-md">
+				<div className="container-page flex h-14 items-center justify-between">
+					<Wordmark />
+					<nav aria-label="Main">
+						<ul className="flex items-center gap-5 text-sm sm:gap-7">
+							{NAV.map((item) => (
+								<li key={item.href}>
+									<Link
+										href={item.href}
+										aria-current={isActive(item) ? 'page' : undefined}
+										className={`transition-colors hover:text-fg ${
+											isActive(item) ? 'text-fg' : 'text-muted'
+										}`}
+									>
+										{item.label}
+									</Link>
+								</li>
+							))}
 						</ul>
 					</nav>
 				</div>
 			</header>
 
-			<main className="container mx-auto px-4 md:px-6 lg:px-8 py-12">{children}</main>
+			{hero}
 
-			<footer className="bg-vibe-darker text-center py-8 text-vibe-gray border-t border-white/5">
-				<div className="container mx-auto px-4">
-					<p className="font-mono text-sm">
-						© {new Date().getFullYear()} Full Vibes Dev. All rights reserved.
+			<main className="container-page flex-1">{children}</main>
+
+			<footer className="mt-24 border-t border-line/70">
+				<div className="container-page flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+					<p>
+						© {new Date().getFullYear()} {SITE_NAME}
 					</p>
+					<a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-fg">
+						{CONTACT_EMAIL}
+					</a>
 				</div>
 			</footer>
 		</div>

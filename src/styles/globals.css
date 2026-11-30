@@ -2,78 +2,203 @@
 @tailwind components;
 @tailwind utilities;
 
-::selection {
-  background-color: rgba(236, 72, 153, 0.3);
-  color: white;
+:root {
+	color-scheme: light dark;
+	--bg: 255 255 255;
+	--surface: 246 246 247;
+	--line: 228 228 231;
+	--fg: 17 17 19;
+	--muted: 104 104 115;
+	--accent: 43 89 232;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: 9 9 11;
+		--surface: 18 18 21;
+		--line: 38 38 43;
+		--fg: 237 237 240;
+		--muted: 148 148 158;
+		--accent: 132 168 255;
+	}
 }
 
 html {
-  scroll-behavior: smooth;
+	scroll-behavior: smooth;
 }
 
 body {
-  @apply antialiased text-vibe-light;
+	@apply bg-bg text-fg font-sans antialiased;
+	font-feature-settings: 'ss01', 'cv11';
+	text-rendering: optimizeLegibility;
 }
 
-code {
-  @apply font-mono;
+::selection {
+	background-color: rgb(var(--accent) / 0.25);
 }
 
-pre {
-  @apply bg-black/30 p-4 rounded-lg overflow-x-auto border border-white/10 shadow;
+:focus-visible {
+	outline: 2px solid rgb(var(--accent));
+	outline-offset: 3px;
+	border-radius: 4px;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+@layer components {
+	.container-page {
+		@apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+	}
+
+	.eyebrow {
+		@apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+	}
+
+	.eyebrow::before {
+		content: '// ';
+		@apply text-accent;
+	}
+
+	.btn {
+		@apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors;
+	}
+
+	.btn-primary {
+		@apply btn bg-fg text-bg hover:bg-fg/85;
+	}
+
+	.btn-secondary {
+		@apply btn border border-line text-fg hover:bg-surface;
+	}
+
+	.link {
+		@apply underline decoration-muted/50 underline-offset-4 transition-colors hover:decoration-fg;
+	}
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-vibe-darker;
+/* Code blocks: always dark, in both themes */
+pre[class*='language-'],
+.prose pre {
+	background: #101012;
+	border: 1px solid rgb(255 255 255 / 0.08);
+	border-radius: 0.6rem;
+	padding: 1rem 1.15rem;
+	margin: 1.75rem 0;
+	overflow-x: auto;
+	text-shadow: none;
 }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-vibe-dark rounded-full border-2 border-vibe-darker;
+code[class*='language-'],
+pre[class*='language-'] code {
+	font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.85rem;
+	line-height: 1.65;
+	text-shadow: none;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-vibe-purple/50;
+/* Hero effects */
+.hero-field {
+	/* Fade the pattern out behind the copy on the left and at the bottom edge */
+	-webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 45%, #000 85%),
+		linear-gradient(to bottom, #000 60%, transparent);
+	mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 45%, #000 85%),
+		linear-gradient(to bottom, #000 60%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
 }
 
-/* Custom code block styling */
-pre[class*="language-"] {
-  border-radius: 0.5rem;
-  margin: 1.5rem 0;
-  padding: 1rem;
-  overflow: auto;
-  /* Add top padding to make room for the language label */
-  padding-top: 2rem;
-  /* Ensure there's space for the label */
-  margin-top: 2rem;
-  position: relative;
+.scanlines {
+	background: repeating-linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent 2px,
+		rgb(var(--bg) / 0.35) 2px,
+		rgb(var(--bg) / 0.35) 3px
+	);
+	pointer-events: none;
 }
 
-code[class*="language-"] {
-  font-family: 'Fira Code', 'JetBrains Mono', monospace;
-  font-size: 0.9rem;
-  line-height: 1.5;
+.cursor-block {
+	display: inline-block;
+	width: 0.42em;
+	height: 0.74em;
+	margin-left: 0.12em;
+	vertical-align: baseline;
+	background: rgb(var(--accent));
+	animation: cursor-blink 1.1s steps(1) infinite;
 }
 
-/* Fix the language label positioning */
-pre[class*="language-"]::before {
-  content: attr(class);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.7rem;
-  padding: 0.2rem 0.5rem;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 0.25rem;
-  text-transform: uppercase;
-  position: absolute;
-  top: 0.5rem;  /* Position inside the code block instead of at the edge */
-  right: 0.5rem;
-  color: #e2e8f0;
-  opacity: 0.8;
-  /* Remove the transform that was causing clipping issues */
-  transform: none;
+@keyframes cursor-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* Decode reveal: each character stays transparent until its turn, with a
+   glyph flashed over it for the moment before it resolves. */
+.decode-char {
+	position: relative;
+	animation: decode-hold 80ms steps(1) backwards;
+	animation-delay: var(--decode-delay);
+}
+
+.decode-char::before {
+	content: attr(data-glyph);
+	position: absolute;
+	left: 0;
+	color: rgb(var(--accent));
+	opacity: 0;
+	animation: decode-glyph 80ms steps(1);
+	animation-delay: var(--decode-delay);
+}
+
+@keyframes decode-hold {
+	from,
+	to {
+		color: transparent;
+	}
+}
+
+@keyframes decode-glyph {
+	from,
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cursor-block,
+	.decode-char,
+	.decode-char::before {
+		animation: none;
+	}
+}
+
+/* Rotating headline word (see components/RotatingWord.js) */
+.rotating-word {
+	position: relative;
+	display: inline-block;
+	white-space: nowrap;
+	vertical-align: baseline;
+	transition: width 520ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.rotating-word-probe {
+	display: inline-block;
+	width: 0;
+	height: 0;
+}
+
+.rotating-word-measure {
+	position: absolute;
+	left: 0;
+	top: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.rotating-word-canvas {
+	position: absolute;
+	left: 0;
+	display: none;
+	pointer-events: none;
+	image-rendering: pixelated;
 }

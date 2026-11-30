@@ -1,38 +1,40 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { getAllPostIds, getPostData } from '../../lib/posts';
 import Layout from '../../components/Layout';
 import CodeRenderer from '../../components/CodeRenderer';
+import { formatDate } from '../../components/PostList';
 
 export default function Post({ postData }) {
 	return (
 		<Layout title={postData.title} description={postData.excerpt}>
-			<article className="max-w-3xl mx-auto">
-				<div className="mb-8">
-					<Link
-						href="/blog"
-						className="text-vibe-blue hover:text-vibe-pink transition font-medium"
-					>
-						← Back to blog
-					</Link>
-				</div>
+			<article className="mx-auto max-w-[44rem] pt-14 sm:pt-20">
+				<Link href="/blog" className="text-sm text-muted transition-colors hover:text-fg">
+					← Blog
+				</Link>
 
-				<h1 className="text-4xl font-bold font-display text-white mb-4">{postData.title}</h1>
-				<p className="text-vibe-pink mb-8 font-mono">{postData.date}</p>
+				<header className="mt-10 border-b border-line pb-10">
+					<p className="font-mono text-xs text-muted">
+						<time dateTime={postData.date}>{formatDate(postData.date, 'MMMM d, yyyy')}</time>
+						{postData.tags?.length > 0 && <span> · {postData.tags.join(' · ')}</span>}
+					</p>
+					<h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tightest sm:text-[2.75rem] sm:leading-[1.1]">
+						{postData.title}
+					</h1>
+					{postData.excerpt && (
+						<p className="mt-5 text-lg leading-relaxed text-muted">{postData.excerpt}</p>
+					)}
+				</header>
 
 				{postData.coverImage && (
-					<div className="relative h-80 mb-8 rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-vibe-purple/10">
-						<Image
-							src={postData.coverImage}
-							alt={postData.title}
-							fill
-							className="object-cover"
-							unoptimized={true}
-						/>
-					</div>
+					// eslint-disable-next-line @next/next/no-img-element
+					<img
+						src={postData.coverImage}
+						alt=""
+						className="mt-10 w-full rounded-xl border border-line"
+					/>
 				)}
 
-				<div className="bg-vibe-dark/60 backdrop-blur-lg rounded-xl p-8 border border-white/5 shadow-lg shadow-vibe-purple/10">
+				<div className="mt-10">
 					<CodeRenderer html={postData.contentHtml} />
 				</div>
 			</article>
@@ -41,9 +43,8 @@ export default function Post({ postData }) {
 }
 
 export async function getStaticPaths() {
-	const paths = getAllPostIds();
 	return {
-		paths,
+		paths: getAllPostIds(),
 		fallback: false,
 	};
 }

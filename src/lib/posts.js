@@ -3,12 +3,27 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import gfm from 'remark-gfm';
+import Prism from 'prismjs';
+import loadLanguages from 'prismjs/components/index';
+
+loadLanguages.silent = true;
+
+function escapeHtml(value) {
+	return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 const postsDirectory = path.join(process.cwd(), 'posts');
 
+function getPostFileNames() {
+	if (!fs.existsSync(postsDirectory)) {
+		return [];
+	}
+	return fs.readdirSync(postsDirectory).filter((fileName) => fileName.endsWith('.md'));
+}
+
 export function getSortedPostsData() {
-	// Get file names under /posts
-	const fileNames = fs.readdirSync(postsDirectory);
+	const fileNames = getPostFileNames();
 	const allPostsData = fileNames.map((fileName) => {
 		// Remove ".md" from file name to get id
 		const id = fileName.replace(/\.md$/, '');
@@ -37,7 +52,7 @@ export function getSortedPostsData() {
 }
 
 export function getAllPostIds() {
-	const fileNames = fs.readdirSync(postsDirectory);
+	const fileNames = getPostFileNames();
 
 	return fileNames.map((fileName) => {
 		return {
@@ -57,21 +72,27 @@ export async function getPostData(id) {
 
 	// Use remark to convert markdown into HTML string
 	const processedContent = await remark()
+		.use(gfm)
 		.use(html, {
 			sanitize: false, // Allow raw HTML for code blocks
 			handlers: {
-				// Custom handler for code blocks to preserve language classes
+				// Highlight code blocks at build time so no Prism runs in the browser
 				code(h, node) {
-					const value = node.value ? node.value : '';
-					// Default to 'text' language if none is specified
 					const lang = node.lang ? node.lang.toLowerCase() : 'text';
-
-					// Create HTML with language class for Prism.js
-					const className = `language-${lang}`;
-
-					return h(node, 'pre', { className: className }, [
-						h(node, 'code', { className: className }, [{ type: 'text', value: value }]),
-					]);
+					if (lang !== 'text' && !Prism.languages[lang]) {
+						try {
+							loadLanguages([lang]);
+						} catch {
+							// Unknown language: fall through to plain text
+						}
+					}
+					const grammar = Prism.languages[lang];
+					const value = node.value || '';
+					const code = grammar ? Prism.highlight(value, grammar, lang) : escapeHtml(value);
+					return {
+						type: 'raw',
+						value: `<pre class="language-${lang}"><code class="language-${lang}">${code}</code></pre>`,
+					};
 				},
 			},
 		})

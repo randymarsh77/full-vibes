@@ -8,9 +8,9 @@ excerpt: >-
 tags:
   - wreck-it
   - My Compute Cloud
-  - Playbeta
+  - playbeta
 ---
-[Playbeta](https://playbeta.gg) is our souls-style game, and the bar we hold it to is Elden Ring. Nobody closes that gap in one sitting. It closes one visible thing at a time: a HUD you can read, stone that belongs to its sky, a knight lit by the room it stands in.
+Our souls-style game has no title yet. It lives at [playbeta.gg](https://playbeta.gg), so here it is playbeta, and the bar we hold it to is Elden Ring. Nobody closes that gap in one sitting. It closes one visible thing at a time: a HUD you can read, stone that belongs to its sky, a knight lit by the room it stands in.
 
 That is a hill climb, and we wanted it to run by itself. An agent looks at the game, picks the gap that matters most, tries candidates until one is demonstrably better, merges it, rests, and goes again. This post is how that works with [wreck-it](https://wreckit.app) and [My Compute Cloud](https://mycompute.cloud) (mcc), what the first six runs did, and what we had to fix between them.
 

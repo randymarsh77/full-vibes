@@ -202,3 +202,30 @@ pre[class*='language-'] code {
 	pointer-events: none;
 	image-rendering: pixelated;
 }
+
+/* Before/after pairs in posts: two pictures beside each other, one caption under both */
+.prose figure.pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+	margin: 1.75rem 0;
+}
+
+.prose figure.pair img {
+	width: 100%;
+	height: auto;
+	margin: 0;
+	border: 1px solid rgb(var(--line));
+	border-radius: 0.4rem;
+}
+
+.prose figure.pair figcaption {
+	grid-column: 1 / -1;
+	margin-top: 0.25rem;
+}
+
+@media (max-width: 520px) {
+	.prose figure.pair {
+		grid-template-columns: 1fr;
+	}
+}

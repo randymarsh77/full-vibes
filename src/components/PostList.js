@@ -5,7 +5,7 @@ export function formatDate(date, pattern = 'MMM d, yyyy') {
 	return format(parseISO(date), pattern);
 }
 
-export default function PostList({ posts }) {
+export default function PostList({ posts, heading: Heading = 'h3' }) {
 	return (
 		<ul className="border-t border-line">
 			{posts.map((post) => (
@@ -18,9 +18,9 @@ export default function PostList({ posts }) {
 							{formatDate(post.date)}
 						</time>
 						<div>
-							<h3 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
+							<Heading className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
 								{post.title}
-							</h3>
+							</Heading>
 							{post.excerpt && (
 								<p className="mt-1.5 text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
 							)}

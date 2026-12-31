@@ -6,7 +6,7 @@ import AsciiField from '../components/AsciiField';
 import DecodeText from '../components/DecodeText';
 import RotatingWord from '../components/RotatingWord';
 import { getSortedPostsData } from '../lib/posts';
-import { CONTACT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, products } from '../lib/site';
 
 function SectionHeading({ eyebrow, title, href, linkLabel }) {
 	return (
@@ -85,7 +85,7 @@ export default function Home({ latestPosts }) {
 					href="/projects"
 					linkLabel="All products"
 				/>
-				<ProductList />
+				<ProductList products={products} />
 			</section>
 
 			{latestPosts.length > 0 && (

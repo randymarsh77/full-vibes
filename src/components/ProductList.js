@@ -1,4 +1,3 @@
-import { products } from '../lib/site';
 import { useScramble } from './DecodeText';
 
 export function Arrow({ className = '' }) {
@@ -58,11 +57,11 @@ function ProductRow({ product, index, detailed }) {
 	);
 }
 
-export default function ProductList({ detailed = false }) {
+export default function ProductList({ products, detailed = false }) {
 	return (
 		<ul className="border-t border-line">
 			{products.map((product, index) => (
-				<ProductRow key={product.domain} product={product} index={index} detailed={detailed} />
+				<ProductRow key={product.url} product={product} index={index} detailed={detailed} />
 			))}
 		</ul>
 	);

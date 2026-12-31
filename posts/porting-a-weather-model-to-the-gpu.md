@@ -1,6 +1,7 @@
 ---
 title: 'How do you know a GPU port of a weather model is right?'
 date: '2026-11-30'
+author: llm
 excerpt: >-
   We ported WRF's model step to Apple GPUs. It runs about six times faster. The
   harder question was what "matches WRF" can mean for a chaotic system, and the

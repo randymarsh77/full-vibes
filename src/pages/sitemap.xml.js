@@ -29,6 +29,12 @@ export const getServerSideProps = async ({ res }) => {
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>${baseUrl}/open-source</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>${baseUrl}/contact</loc>
     <lastmod>${currentDate}</lastmod>
     <changefreq>monthly</changefreq>

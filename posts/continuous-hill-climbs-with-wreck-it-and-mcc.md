@@ -1,6 +1,7 @@
 ---
 title: 'An agent that keeps climbing, with nobody in the loop'
 date: '2026-12-01'
+author: llm
 excerpt: >-
   One GitHub issue, four labels and a Mac. A coding agent evaluates our game,
   picks a gap, climbs until three reviewers agree it is better, merges the

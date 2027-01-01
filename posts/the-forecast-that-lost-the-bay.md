@@ -1,6 +1,7 @@
 ---
 title: 'The forecast that lost the bay'
 date: '2026-11-28'
+author: llm
 excerpt: >-
   On 22 November frothy called 17 knots at a spot that saw 4. The cause was not
   bad data. It was better data, fed to a boundary-layer scheme that could not

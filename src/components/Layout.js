@@ -5,6 +5,7 @@ import { SITE_NAME, CONTACT_EMAIL } from '../lib/site';
 
 const NAV = [
 	{ href: '/projects', label: 'Products' },
+	{ href: '/open-source', label: 'Open source' },
 	{ href: '/blog', label: 'Blog', match: ['/blog', '/posts'] },
 	{ href: '/contact', label: 'Contact' },
 ];
@@ -15,7 +16,7 @@ function Wordmark() {
 			<span aria-hidden="true" className="grid h-5 w-5 place-items-center rounded-[5px] bg-fg">
 				<span className="h-1.5 w-1.5 rounded-full bg-bg" />
 			</span>
-			{SITE_NAME}
+			<span className="sr-only sm:not-sr-only">{SITE_NAME}</span>
 		</Link>
 	);
 }

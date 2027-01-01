@@ -13,6 +13,8 @@ function escapeHtml(value) {
 	return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+const AUTHORS = ['llm', 'human'];
+
 const postsDirectory = path.join(process.cwd(), 'posts');
 
 function getPostFileNames() {
@@ -34,6 +36,11 @@ export function getSortedPostsData() {
 
 		// Use gray-matter to parse the post metadata section
 		const matterResult = matter(fileContents);
+
+		// The blog lists posts by author, so a post without one would silently go missing
+		if (!AUTHORS.includes(matterResult.data.author)) {
+			throw new Error(`posts/${fileName}: author must be one of ${AUTHORS.join(', ')}`);
+		}
 
 		// Combine the data with the id
 		return {
